@@ -1,0 +1,58 @@
+package com.polypfe03.Order_Service.dto;
+
+import com.polypfe03.Order_Service.entity.Order;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public class OrderResponse {
+
+    private UUID id;
+    private String status;
+    private BigDecimal totalAmount;
+    private LocalDateTime createdAt;
+
+    public OrderResponse() {}
+
+    public OrderResponse(Order order) {
+        this.id = order.getId();
+        this.status = order.getStatus().name();
+        this.totalAmount = order.getTotalAmount();
+        this.createdAt = order.getCreatedAt();
+    }
+
+    // Getters and Setters
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public BigDecimal getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(BigDecimal totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
