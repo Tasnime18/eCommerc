@@ -1,0 +1,9 @@
+stages:
+  - test
+
+test_runner:
+  stage: test
+  tags:
+    - local 
+  script:
+    - echo "Hello GitLab Runner fonctionne"

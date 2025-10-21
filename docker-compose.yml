@@ -1,0 +1,64 @@
+services:
+  # Backend service
+  backend:
+    build:
+      context: ./e_commerce_back
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - ecommerce-network
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # Frontend service
+  frontend:
+    build:
+      context: ./e_commerce_front
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    networks:
+      - ecommerce-network
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Database service 
+  db:
+    image: oscarfonts/h2:latest
+    ports:
+      - "1521:1521"
+      - "81:81"
+    environment:
+      - H2_OPTIONS=-webAllowOthers -tcpAllowOthers
+    volumes:
+      - h2-data:/opt/h2-data
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+  # Azure Functions (Stock Alert)
+  stock-alert-function:
+    build:
+      context: ./azure-functions/stock-alert-function
+      dockerfile: Dockerfile
+    ports:
+      - "7071:80"
+    environment:
+      - AzureWebJobsStorage=UseDevelopmentStorage=true
+      - FUNCTIONS_WORKER_RUNTIME=node
+      - AzureWebJobsScriptRoot=/home/site/wwwroot
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+volumes:
+  h2-data:
+
+networks:
+  ecommerce-network:
+    driver: bridge

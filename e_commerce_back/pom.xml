@@ -5,7 +5,7 @@
     <groupId>com.polypfe03</groupId>
     <artifactId>e_commerce_back</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <packaging>jar</packaging>
+    <packaging>pom</packaging>
 
     <name>Spring Boot Blank Project (from https://github.com/making/spring-boot-blank)</name>
 
@@ -23,6 +23,14 @@
         <log4jdbc.log4j2.version>1.16</log4jdbc.log4j2.version>
         <rest.assured.version>2.3.3</rest.assured.version>
     </properties>
+
+    <modules>
+    <module>inventory-service</module>
+    <module>order-service</module>
+    <module>product-service</module>
+    <module>user-service</module>
+</modules>
+
 
     <dependencies>
         <dependency>
